@@ -439,9 +439,6 @@ class Component extends DCLogic {
     ];
 
     const shotData = [
-      { name: 'Pilotdeck', ind: 'AI', desc: 'AI agent fleet management dashboard', kind: 'DASHBOARD', url: 'https://dribbble.com/shots/27952630-Ai-Agent-Management-System', img: 'assets/shot-pilotdeck.jpg', vid: 'assets/shot-pilotdeck.mp4' },
-      { name: 'Playloop', ind: 'Gaming', desc: 'Live-ops portal for a mobile game', kind: 'DASHBOARD', url: 'https://dribbble.com/shots/27952629-iGaming-Web-Portal', img: 'assets/shot-playloop.jpg', vid: 'assets/shot-playloop.mp4' },
-      { name: 'Proofline', ind: 'Business', desc: 'Compliance automation web app', kind: 'DASHBOARD', url: 'https://dribbble.com/shots/27952618-Compliance-Automation-Webapp', img: 'assets/shot-proofline.jpg', vid: 'assets/shot-proofline.mp4' },
       { name: 'Kiln', ind: 'AI', desc: 'AI sales pipeline landing page', kind: 'WEB', url: 'https://dribbble.com/shots/27952616-Ai-Dashboard-Design', img: 'assets/shot-kiln.jpg', vid: 'assets/shot-kiln.mp4' },
       { name: 'Motorcycle Heaven', ind: 'Automotive', desc: 'Motorcycle showroom website', kind: 'WEB', url: 'https://dribbble.com/shots/27822089-Ducati-Website-Concept', img: 'assets/c92685cc3917d78fc22759e65291dc36.jpg', vid: 'assets/70119020276c7ff7344291a6318810a0.mp4' },
       { name: 'LuxDrive', ind: 'Automotive', desc: 'Exotic car booking app', kind: 'MOBILE', url: 'https://dribbble.com/shots/27819986-Exotic-Car-Booking-App', img: 'assets/7a31ec0dca0fd3c10ec3f1380d226fed.jpg', vid: 'assets/4a4822a30c4cfcc388e3e01e6b029e47.mp4' },
@@ -465,7 +462,6 @@ class Component extends DCLogic {
       { name: 'Munch', ind: 'Food', desc: 'Recipe and calorie tracking app', kind: 'MOBILE', url: 'https://dribbble.com/shots/27817009-Food-Calorie-App', img: 'assets/9950aaf7f2cad77acb1c73c1a0911e7f.jpg', vid: '' },
       { name: 'Garage', ind: 'Automotive', desc: 'Car companion app', kind: 'MOBILE', url: 'https://dribbble.com/shots/27817029-Car-Inspection-App', img: 'assets/ce33d53b720ad637f5f4eda9ddb422a4.jpg', vid: '' },
       { name: 'Team Assistant', ind: 'Productivity', desc: 'Hotel housekeeping management app', kind: 'MOBILE', url: 'https://dribbble.com/shots/23925011-Hotel-Management-App', img: 'assets/586be4aa664678985148d49b8fd60137.jpg', vid: '' },
-      { name: 'ReZip', ind: 'E-commerce', desc: 'Reusable packaging rewards app', kind: 'MOBILE', url: 'https://www.behance.net/gallery/194403009/Packaging-Mobile-App', img: 'assets/8f31c634f463844df8545c4c5f28f8b5.jpg', vid: '' },
       { name: 'Gym Admin', ind: 'Health & Fitness', desc: 'Gym management dashboard', kind: 'DASHBOARD', url: 'https://dribbble.com/im_ahmad', img: 'assets/50fc155d5eccb2a07babc7b3069700a2.jpg', vid: '' },
       { name: 'Coaching Club', ind: 'Business', desc: 'Esports coaching dashboard', kind: 'DASHBOARD', url: 'https://dribbble.com/im_ahmad', img: 'assets/93dcddebd0f0c5efd5b0bdb25b266029.jpg', vid: '' },
       { name: 'ContentLab74', ind: 'Business', desc: 'Marketing agency website', kind: 'WEB', url: 'https://dribbble.com/im_ahmad', img: 'assets/fff7b405ca64e6dda7a244baef6f51fd.jpg', vid: '' },
@@ -539,7 +535,6 @@ class Component extends DCLogic {
 
     // every case study on behance.net/im_ahmad, newest first; shown together in one compact grid
     const bhData = [
-      { title: 'Veroxos Employee Portal', kind: 'Case study', color: '#4C7DFF', img: 'assets/bh-veroxos.jpg', url: 'veroxos.html', local: true, desc: 'A self-service portal that shows every employee what their phone costs, what they can order and where their request is. 12 flows, 70+ screens.' },
       { title: 'Live-Ops Console for Free-to-Play Games', kind: 'Web app', color: '#B48CFF', img: 'assets/bh-259558485.jpg', url: 'https://www.behance.net/gallery/259558485/Live-Ops-Console-for-Free-to-Play-Games' },
       { title: 'AI Agent Management Platform', kind: 'SaaS', color: '#6B6BFF', img: 'assets/bh-259558271.jpg', url: 'https://www.behance.net/gallery/259558271/AI-Agent-Management-Platform' },
       { title: 'Enterprise Compliance & GRC Platform', kind: 'SaaS', color: '#5B7CFF', img: 'assets/bh-259558071.jpg', url: 'https://www.behance.net/gallery/259558071/Enterprise-Compliance-GRC-Platform' },
@@ -550,8 +545,8 @@ class Component extends DCLogic {
       { title: 'Kwik eShopping App', kind: 'Mobile app', color: '#FF5C6C', img: 'assets/bh-133340329.jpg', url: 'https://www.behance.net/gallery/133340329/Kwik-eShopping-App' },
       { title: 'Askari Guards Security Services', kind: 'Mobile app', color: '#5AB0FF', img: 'assets/bh-130098993.jpg', url: 'https://www.behance.net/gallery/130098993/Askari-Guards-Security-Sevices' }
     ];
-    // Veroxos leads as the big featured tile; the rest fill two rows beside it
-    const bhGrid = bhData.map((b, i) => ({ ...b, num: (i < 9 ? '0' : '') + (i + 1), cls: 'bhg-i' + (i === 0 ? ' feat' : ''), feat: i === 0,
+    // sits right under the featured case studies, so Veroxos and Pamogi are not repeated here
+    const bhGrid = bhData.map((b, i) => ({ ...b, num: (i < 9 ? '0' : '') + (i + 1), cls: 'bhg-i', feat: false,
       where: b.local ? 'Read the case study' : 'On Behance', target: b.local ? '_self' : '_blank',
       alt: b.local ? b.title + ' case study cover' : 'Cover of ' + b.title + ' on Behance',
       aria: b.local ? 'Read the ' + b.title + ' case study' : b.title + ', ' + b.kind.toLowerCase() + ' case study on Behance (opens in a new tab)',
@@ -628,7 +623,6 @@ class Component extends DCLogic {
       { name: 'easyStorage', tint: '#FF6A13', c1: 'United Kingdom', c2: 'Self-storage', kind: 'WEBSITE', domain: 'easystorage.com', url: 'https://easystorage.com/', img: 'assets/53e067f2a1856c372f91789201b236fb.jpg', full: true, sy: '-74.46%', desc: 'Self-storage across the UK, with collection, drop-off and drive-up units.' },
       { name: 'TinyMobileRobots', tint: '#7ED957', c1: 'Denmark', c2: 'Robotics', kind: 'WEBSITE', domain: 'tinymobilerobots.com', url: 'https://tinymobilerobots.com/', img: 'assets/de45035179e2b0593517dccac323dbd1.jpg', full: true, sy: '-74.46%', desc: 'Line-marking robots for sports fields and construction sites.' },
       { name: 'Firstcom Europe', tint: '#FF8A1F', c1: 'United Kingdom', c2: 'IT & communications', kind: 'WEBSITE', domain: 'firstcomeurope.co.uk', url: 'https://firstcomeurope.co.uk/', img: 'assets/c760bafe108f5bd1527300d01bad6335.jpg', full: true, sy: '-74.46%', desc: 'Managed IT, cyber security and business communications in the UK.' },
-      { name: 'Pamogi', tint: '#8B7CFF', c1: 'Web3', c2: 'Co-creation', kind: 'WEB APP', domain: 'pamogi · case study', url: 'pamogi.html', img: 'assets/15aebe9659fcf46450d0977f16b98e7b.jpg', desc: 'A gamified co-creation platform where projects grow as planets.', cta: 'Read the case study' },
       { name: 'Zindigi', tint: '#4FD1C5', c1: 'Pakistan', c2: 'Fintech', kind: 'FINTECH APP', domain: 'zindigi.pk', url: 'https://zindigi.pk/', img: 'assets/dfb5c583c64377497f1e73e598980941.jpg', full: true, sy: '-74.46%', desc: 'All-in-one digital finance app from JS Bank, for Android and iOS.' }
     ];
     if (!this._lpRailRef) {
@@ -702,7 +696,7 @@ class Component extends DCLogic {
       menuExpanded: menuOpen ? 'true' : 'false', menuLabel: menuOpen ? 'CLOSE' : 'MENU', menu, menu2, ticks,
       secNum: (secIdx < 10 ? '0' : '') + secIdx, secName: secNames[secIdx],
       meshRef: this._meshRef, onHeroMove: this._onHeroMove, onHeroLeave: this._onHeroLeave,
-      marquee, tools, steps, cur, filters, cases, socials, jobs, brands, toolsText, portfolio, tk1a: tkData[0].slice(0, 2), tk1b: tkData[0].slice(2), tk1m: { has: tkData[0].length > 2, none: tkData[0].length <= 2, n: tkData[0].length, label: tkData[0].length === 1 ? '1 tool' : tkData[0].length + ' tools' }, tk2a: tkData[1].slice(0, 2), tk2b: tkData[1].slice(2), tk2m: { has: tkData[1].length > 2, none: tkData[1].length <= 2, n: tkData[1].length, label: tkData[1].length === 1 ? '1 tool' : tkData[1].length + ' tools' }, tk3a: tkData[2].slice(0, 2), tk3b: tkData[2].slice(2), tk3m: { has: tkData[2].length > 2, none: tkData[2].length <= 2, n: tkData[2].length, label: tkData[2].length === 1 ? '1 tool' : tkData[2].length + ' tools' }, tk4a: tkData[3].slice(0, 2), tk4b: tkData[3].slice(2), tk4m: { has: tkData[3].length > 2, none: tkData[3].length <= 2, n: tkData[3].length, label: tkData[3].length === 1 ? '1 tool' : tkData[3].length + ' tools' }, tk5a: tkData[4].slice(0, 2), tk5b: tkData[4].slice(2), tk5m: { has: tkData[4].length > 2, none: tkData[4].length <= 2, n: tkData[4].length, label: tkData[4].length === 1 ? '1 tool' : tkData[4].length + ' tools' }, tkCount, xpCompanies, pages, shotFilters, segRef: this._segRef, indChips, vxLead, vxTotal: shotData.length, vxMotion: shotData.filter((x) => x.vid).length, vxInd: allInds, bhTotal: two2(bhData.length - 1), shotCols,
+      marquee, tools, steps, cur, filters, cases, socials, jobs, brands, toolsText, portfolio, tk1a: tkData[0].slice(0, 2), tk1b: tkData[0].slice(2), tk1m: { has: tkData[0].length > 2, none: tkData[0].length <= 2, n: tkData[0].length, label: tkData[0].length === 1 ? '1 tool' : tkData[0].length + ' tools' }, tk2a: tkData[1].slice(0, 2), tk2b: tkData[1].slice(2), tk2m: { has: tkData[1].length > 2, none: tkData[1].length <= 2, n: tkData[1].length, label: tkData[1].length === 1 ? '1 tool' : tkData[1].length + ' tools' }, tk3a: tkData[2].slice(0, 2), tk3b: tkData[2].slice(2), tk3m: { has: tkData[2].length > 2, none: tkData[2].length <= 2, n: tkData[2].length, label: tkData[2].length === 1 ? '1 tool' : tkData[2].length + ' tools' }, tk4a: tkData[3].slice(0, 2), tk4b: tkData[3].slice(2), tk4m: { has: tkData[3].length > 2, none: tkData[3].length <= 2, n: tkData[3].length, label: tkData[3].length === 1 ? '1 tool' : tkData[3].length + ' tools' }, tk5a: tkData[4].slice(0, 2), tk5b: tkData[4].slice(2), tk5m: { has: tkData[4].length > 2, none: tkData[4].length <= 2, n: tkData[4].length, label: tkData[4].length === 1 ? '1 tool' : tkData[4].length + ' tools' }, tkCount, xpCompanies, pages, shotFilters, segRef: this._segRef, indChips, vxLead, vxTotal: shotData.length, vxMotion: shotData.filter((x) => x.vid).length, vxInd: allInds, bhTotal: two2(bhData.length), shotCols,
       shotTrackCls: 'shot-track ' + ((this._fTick || 0) % 2 ? 'fa' : 'fb'), shotShift: (-100 * shotPage) + '%', shotPageNow: two(shotPage + 1), shotPageTotal: two(shotPages),
       shotPrev: goShot(-1), shotNext: goShot(1), shotAtStart: shotPage === 0, shotAtEnd: shotPage >= shotPages - 1, shotDots,
       shotFrom: shotList.length ? shotPage * perPage + 1 : 0, shotTo: Math.min(shotList.length, shotPage * perPage + perPage), shotCount: shotList.length

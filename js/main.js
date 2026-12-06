@@ -439,6 +439,10 @@ class Component extends DCLogic {
     ];
 
     const shotData = [
+      { name: 'Pilotdeck', ind: 'AI', desc: 'AI agent fleet management dashboard', kind: 'DASHBOARD', url: 'https://dribbble.com/shots/27952630-Ai-Agent-Management-System', img: 'assets/shot-pilotdeck.jpg', vid: 'assets/shot-pilotdeck.mp4' },
+      { name: 'Playloop', ind: 'Gaming', desc: 'Live-ops portal for a mobile game', kind: 'DASHBOARD', url: 'https://dribbble.com/shots/27952629-iGaming-Web-Portal', img: 'assets/shot-playloop.jpg', vid: 'assets/shot-playloop.mp4' },
+      { name: 'Proofline', ind: 'Business', desc: 'Compliance automation web app', kind: 'DASHBOARD', url: 'https://dribbble.com/shots/27952618-Compliance-Automation-Webapp', img: 'assets/shot-proofline.jpg', vid: 'assets/shot-proofline.mp4' },
+      { name: 'Kiln', ind: 'AI', desc: 'AI sales pipeline landing page', kind: 'WEB', url: 'https://dribbble.com/shots/27952616-Ai-Dashboard-Design', img: 'assets/shot-kiln.jpg', vid: 'assets/shot-kiln.mp4' },
       { name: 'Motorcycle Heaven', ind: 'Automotive', desc: 'Motorcycle showroom website', kind: 'WEB', url: 'https://dribbble.com/shots/27822089-Ducati-Website-Concept', img: 'assets/c92685cc3917d78fc22759e65291dc36.jpg', vid: 'assets/70119020276c7ff7344291a6318810a0.mp4' },
       { name: 'LuxDrive', ind: 'Automotive', desc: 'Exotic car booking app', kind: 'MOBILE', url: 'https://dribbble.com/shots/27819986-Exotic-Car-Booking-App', img: 'assets/7a31ec0dca0fd3c10ec3f1380d226fed.jpg', vid: 'assets/4a4822a30c4cfcc388e3e01e6b029e47.mp4' },
       { name: 'Verdance', ind: 'Travel', desc: 'Forest retreat landing page', kind: 'WEB', url: 'https://dribbble.com/shots/27847034-Verdance-Forest-Retreat-Landing-Page', img: 'assets/dd2ec0b1082dc5c09de20dbe14c3aea8.jpg', vid: 'assets/3a43388350f53020acd12c7e95bf405b.mp4' },
@@ -491,7 +495,7 @@ class Component extends DCLogic {
     }));
     // industries: counts follow the type filter; an industry with nothing left falls back to all
     const indColors = { 'AI': '#9B8CFF', 'E-commerce': '#FF8A4C', 'Finance': '#4FD1C5', 'Travel': '#5AB0FF', 'Health & Fitness': '#3DDC84',
-      'Food': '#F2C230', 'Automotive': '#FF5C6C', 'Productivity': '#93B1FF', 'Business': '#C9A46A' };
+      'Food': '#F2C230', 'Automotive': '#FF5C6C', 'Productivity': '#93B1FF', 'Business': '#C9A46A', 'Gaming': '#E26BFF' };
     const kindLabel = { MOBILE: 'Mobile app', DASHBOARD: 'Dashboard', WEB: 'Website' };
     const byType = shotData.filter((x) => shotFilter === 'ALL' || x.kind === shotFilter);
     const indOrder = Object.keys(indColors).map((k) => [k, byType.filter((x) => x.ind === k).length]).filter((e) => e[1] > 0).sort((p, q) => q[1] - p[1]);

@@ -537,11 +537,25 @@ class Component extends DCLogic {
     const shotDots = [];
     for (let i = 0; i < shotPages; i++) shotDots.push({ on: i === shotPage, off: i !== shotPage, label: 'Go to page ' + (i + 1), go: goShot(i - shotPage) });
 
+    // every case study on behance.net/im_ahmad, newest first; shown together in one compact grid
     const bhData = [
-      { title: 'Packaging Mobile App', kind: 'Mobile app', color: '#4FD1A5', img: 'assets/2d398d81da7f2750ac2984fded0df710.jpg', url: 'https://www.behance.net/gallery/194403009/Packaging-Mobile-App' },
-      { title: 'Kwik eShopping App', kind: 'Mobile app', color: '#FF5C6C', img: 'assets/d8549e25d3bb5d7509ed44e75527cd98.jpg', url: 'https://www.behance.net/gallery/133340329/Kwik-eShopping-App' },
-      { title: 'Askari Guards Security Services', kind: 'Mobile app', color: '#5AB0FF', img: 'assets/9f812befdbbabda853d7b2e341658e10.jpg', url: 'https://www.behance.net/gallery/130098993/Askari-Guards-Security-Sevices' }
+      { title: 'Veroxos Employee Portal', kind: 'Case study', color: '#4C7DFF', img: 'assets/bh-veroxos.jpg', url: 'veroxos.html', local: true, desc: 'A self-service portal that shows every employee what their phone costs, what they can order and where their request is. 12 flows, 70+ screens.' },
+      { title: 'Live-Ops Console for Free-to-Play Games', kind: 'Web app', color: '#B48CFF', img: 'assets/bh-259558485.jpg', url: 'https://www.behance.net/gallery/259558485/Live-Ops-Console-for-Free-to-Play-Games' },
+      { title: 'AI Agent Management Platform', kind: 'SaaS', color: '#6B6BFF', img: 'assets/bh-259558271.jpg', url: 'https://www.behance.net/gallery/259558271/AI-Agent-Management-Platform' },
+      { title: 'Enterprise Compliance & GRC Platform', kind: 'SaaS', color: '#5B7CFF', img: 'assets/bh-259558071.jpg', url: 'https://www.behance.net/gallery/259558071/Enterprise-Compliance-GRC-Platform' },
+      { title: 'Printer App', kind: 'Mobile app', color: '#4FD1C5', img: 'assets/bh-258943301.jpg', url: 'https://www.behance.net/gallery/258943301/Printer-App' },
+      { title: 'Digital Teams Management System', kind: 'Web app', color: '#9B7CFF', img: 'assets/bh-258024841.jpg', url: 'https://www.behance.net/gallery/258024841/Digital-Teams-Management-System' },
+      { title: 'SaaS Portal', kind: 'SaaS', color: '#5B7CFF', img: 'assets/bh-257507159.jpg', url: 'https://www.behance.net/gallery/257507159/SAAS-Portal' },
+      { title: 'Packaging Mobile App', kind: 'Mobile app', color: '#4FD1A5', img: 'assets/bh-194403009.jpg', url: 'https://www.behance.net/gallery/194403009/Packaging-Mobile-App' },
+      { title: 'Kwik eShopping App', kind: 'Mobile app', color: '#FF5C6C', img: 'assets/bh-133340329.jpg', url: 'https://www.behance.net/gallery/133340329/Kwik-eShopping-App' },
+      { title: 'Askari Guards Security Services', kind: 'Mobile app', color: '#5AB0FF', img: 'assets/bh-130098993.jpg', url: 'https://www.behance.net/gallery/130098993/Askari-Guards-Security-Sevices' }
     ];
+    // Veroxos leads as the big featured tile; the rest fill two rows beside it
+    const bhGrid = bhData.map((b, i) => ({ ...b, num: (i < 9 ? '0' : '') + (i + 1), cls: 'bhg-i' + (i === 0 ? ' feat' : ''), feat: i === 0,
+      where: b.local ? 'Read the case study' : 'On Behance', target: b.local ? '_self' : '_blank',
+      alt: b.local ? b.title + ' case study cover' : 'Cover of ' + b.title + ' on Behance',
+      aria: b.local ? 'Read the ' + b.title + ' case study' : b.title + ', ' + b.kind.toLowerCase() + ' case study on Behance (opens in a new tab)',
+      rd: (Math.min(i, 6) * 0.05).toFixed(2) + 's' }));
     const bhDesc = { 'Web app': 'The full case study on Behance: the problem, the flows and the final product screens.', 'SaaS': 'The full case study on Behance: the problem, the flows and the final product screens.',
       'Mobile app': 'The complete app walkthrough on Behance, from key flows to the final screens.', 'Website': 'The complete website project on Behance, page by page.',
       'Packaging': 'Print and packaging work on Behance, showing the label designs in full.', 'Logo & illustration': 'Mascot logos and illustration work on Behance, shown piece by piece.' };
@@ -646,9 +660,7 @@ class Component extends DCLogic {
       this._lpOpen = (e) => { if (e.target.closest('a')) return; const a = e.currentTarget.querySelector('a.lp-shot'); if (a) window.location.href = a.href; };
       this._lpMove = (e) => { const t = e.currentTarget, b = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - b.left) + 'px'); t.style.setProperty('--my', (e.clientY - b.top) + 'px'); };
     }
-    // Behance case studies follow the live sites in the same rail
-    const bhCards = bhData.map((b) => ({ name: b.title, tint: b.color, c1: b.kind, c2: 'Case study', kind: b.kind.toUpperCase(), domain: 'behance.net', url: b.url, img: b.img, desc: bhDesc[b.kind], bh: true }));
-    const live = liveData.concat(bhCards).map((x, i) => {
+    const live = liveData.map((x, i) => {
       const isDc = x.url.indexOf('.dc.html') !== -1;
       const off = !x.img, cs = isDc, bh = !!x.bh;
       return { ...x, imgCls: x.full ? 'lp-full' : 'lp-cover', sy: x.sy || '0%', num: (i < 9 ? '0' : '') + (i + 1), hasImg: !!x.img, noImg: off,
@@ -683,14 +695,14 @@ class Component extends DCLogic {
       band, copyMail: this._copyMail, copyLabel: st0.copied ? 'COPIED ✓' : 'COPY EMAIL', copyCls: 'copy' + (st0.copied ? ' done' : ''),
       pvc1: pvc(0), pvc2: pvc(1), pvc3: pvc(2), pvc4: pvc(3), pvc5: pvc(4),
       stepBarCls: 'st-bar' + (st0.stepAuto === false ? '' : ' auto'),
-      liveN: (live.length < 10 ? '0' : '') + live.length, liveOnly: two2(liveData.length), live, lpPinRef: this._lpPinRef, lpRailRef: this._lpRailRef, lpNumRef: this._lpNumRef, lpBarRef: this._lpBarRef, lpMove: this._lpMove, lpOpen: this._lpOpen,
+      liveN: (live.length < 10 ? '0' : '') + live.length, live, bhGrid, lpPinRef: this._lpPinRef, lpRailRef: this._lpRailRef, lpNumRef: this._lpNumRef, lpBarRef: this._lpBarRef, lpMove: this._lpMove, lpOpen: this._lpOpen,
       accent, nameChars, ldrNumRef: this._ldrNumRef, ldrBarRef: this._ldrBarRef,
       rootCls: (motion ? 'motion-on js-rv' : 'motion-off') + (ready ? ' is-ready' : '') + (menuOpen ? ' menu-open' : ''),
       rootRef: this._rootRef, dotRef: this._dotRef, toggleMenu: this._toggleMenu, closeMenu: this._closeMenu,
       menuExpanded: menuOpen ? 'true' : 'false', menuLabel: menuOpen ? 'CLOSE' : 'MENU', menu, menu2, ticks,
       secNum: (secIdx < 10 ? '0' : '') + secIdx, secName: secNames[secIdx],
       meshRef: this._meshRef, onHeroMove: this._onHeroMove, onHeroLeave: this._onHeroLeave,
-      marquee, tools, steps, cur, filters, cases, socials, jobs, brands, toolsText, portfolio, tk1a: tkData[0].slice(0, 2), tk1b: tkData[0].slice(2), tk1m: { has: tkData[0].length > 2, none: tkData[0].length <= 2, n: tkData[0].length, label: tkData[0].length === 1 ? '1 tool' : tkData[0].length + ' tools' }, tk2a: tkData[1].slice(0, 2), tk2b: tkData[1].slice(2), tk2m: { has: tkData[1].length > 2, none: tkData[1].length <= 2, n: tkData[1].length, label: tkData[1].length === 1 ? '1 tool' : tkData[1].length + ' tools' }, tk3a: tkData[2].slice(0, 2), tk3b: tkData[2].slice(2), tk3m: { has: tkData[2].length > 2, none: tkData[2].length <= 2, n: tkData[2].length, label: tkData[2].length === 1 ? '1 tool' : tkData[2].length + ' tools' }, tk4a: tkData[3].slice(0, 2), tk4b: tkData[3].slice(2), tk4m: { has: tkData[3].length > 2, none: tkData[3].length <= 2, n: tkData[3].length, label: tkData[3].length === 1 ? '1 tool' : tkData[3].length + ' tools' }, tk5a: tkData[4].slice(0, 2), tk5b: tkData[4].slice(2), tk5m: { has: tkData[4].length > 2, none: tkData[4].length <= 2, n: tkData[4].length, label: tkData[4].length === 1 ? '1 tool' : tkData[4].length + ' tools' }, tkCount, xpCompanies, pages, shotFilters, segRef: this._segRef, indChips, vxLead, vxTotal: shotData.length, vxMotion: shotData.filter((x) => x.vid).length, vxInd: allInds, bhTotal: two2(bhData.length), shotCols,
+      marquee, tools, steps, cur, filters, cases, socials, jobs, brands, toolsText, portfolio, tk1a: tkData[0].slice(0, 2), tk1b: tkData[0].slice(2), tk1m: { has: tkData[0].length > 2, none: tkData[0].length <= 2, n: tkData[0].length, label: tkData[0].length === 1 ? '1 tool' : tkData[0].length + ' tools' }, tk2a: tkData[1].slice(0, 2), tk2b: tkData[1].slice(2), tk2m: { has: tkData[1].length > 2, none: tkData[1].length <= 2, n: tkData[1].length, label: tkData[1].length === 1 ? '1 tool' : tkData[1].length + ' tools' }, tk3a: tkData[2].slice(0, 2), tk3b: tkData[2].slice(2), tk3m: { has: tkData[2].length > 2, none: tkData[2].length <= 2, n: tkData[2].length, label: tkData[2].length === 1 ? '1 tool' : tkData[2].length + ' tools' }, tk4a: tkData[3].slice(0, 2), tk4b: tkData[3].slice(2), tk4m: { has: tkData[3].length > 2, none: tkData[3].length <= 2, n: tkData[3].length, label: tkData[3].length === 1 ? '1 tool' : tkData[3].length + ' tools' }, tk5a: tkData[4].slice(0, 2), tk5b: tkData[4].slice(2), tk5m: { has: tkData[4].length > 2, none: tkData[4].length <= 2, n: tkData[4].length, label: tkData[4].length === 1 ? '1 tool' : tkData[4].length + ' tools' }, tkCount, xpCompanies, pages, shotFilters, segRef: this._segRef, indChips, vxLead, vxTotal: shotData.length, vxMotion: shotData.filter((x) => x.vid).length, vxInd: allInds, bhTotal: two2(bhData.length - 1), shotCols,
       shotTrackCls: 'shot-track ' + ((this._fTick || 0) % 2 ? 'fa' : 'fb'), shotShift: (-100 * shotPage) + '%', shotPageNow: two(shotPage + 1), shotPageTotal: two(shotPages),
       shotPrev: goShot(-1), shotNext: goShot(1), shotAtStart: shotPage === 0, shotAtEnd: shotPage >= shotPages - 1, shotDots,
       shotFrom: shotList.length ? shotPage * perPage + 1 : 0, shotTo: Math.min(shotList.length, shotPage * perPage + perPage), shotCount: shotList.length

@@ -367,10 +367,10 @@
         <div class="lp-stick">
           <div class="lp-head">
             <div>
-              <p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #85858C; display: inline-flex; align-items: center; gap: 10px"><span class="blink" style="width: 7px; height: 7px; border-radius: 50%; background: #3DDC84"></span>{{ liveOnly }} IN PRODUCTION · {{ bhTotal }} ON BEHANCE</p>
+              <p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #85858C; display: inline-flex; align-items: center; gap: 10px"><span class="blink" style="width: 7px; height: 7px; border-radius: 50%; background: #3DDC84"></span>IN PRODUCTION · {{ liveN }} PROJECTS</p>
               <h3 class="sub-h">LIVE WORK</h3>
             </div>
-            <p class="lp-intro">Products and websites I designed for, live today, followed by more case studies from <a class="sl" href="https://www.behance.net/im_ahmad" target="_blank" rel="noopener" style="color: #EDEDEE">my Behance</a>. Keep scrolling to move through them; hover a site preview to scroll the real homepage.</p>
+            <p class="lp-intro">Products and websites I designed for, live today. Keep scrolling to move through them; hover a preview to scroll the real homepage.</p>
           </div>
           <div class="lp-rail" ref="{{ lpRailRef }}">
         <sc-for list="{{ live }}" as="lv" hint-placeholder-count="10">
@@ -408,6 +408,40 @@
             <span class="lp-hint">KEEP SCROLLING <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span>
           </div>
         </div>
+      </div>
+
+      <!-- Behance case studies: all of them at once in one compact grid, no paging -->
+      <div class="bhg rv">
+        <div class="bhg-top">
+          <div>
+            <p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #85858C">VEROXOS + {{ bhTotal }} MORE ON BEHANCE</p>
+            <h3 class="sub-h">CASE STUDIES</h3>
+          </div>
+          <a class="vx-btn" href="https://www.behance.net/im_ahmad" target="_blank" rel="noopener">Full Behance profile <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></a>
+        </div>
+        <ul class="bhg-grid">
+          <sc-for list="{{ bhGrid }}" as="b" hint-placeholder-count="10">
+            <li class="{{ b.cls }}" style="--tc: {{ b.color }}; --rd: {{ b.rd }}">
+              <a class="bhg-card" href="{{ b.url }}" target="{{ b.target }}" rel="noopener" aria-label="{{ b.aria }}">
+                <img class="bhg-img" src="{{ b.img }}" alt="{{ b.alt }}" loading="lazy" decoding="async">
+                <span class="bhg-shade" aria-hidden="true"></span>
+                <span class="bhg-kind"><i></i>{{ b.kind }}</span>
+                <span class="bhg-info">
+                  <b class="bhg-title">{{ b.title }}</b>
+                  <sc-if value="{{ b.feat }}" hint-placeholder-val="{{ false }}">
+                    <span class="bhg-desc">{{ b.desc }}</span>
+                  </sc-if>
+                  <span class="bhg-where">{{ b.where }} <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
+                </span>
+              </a>
+            </li>
+          </sc-for>
+          <li class="bhg-i bhg-more">
+            <a class="bhg-card" href="https://www.behance.net/im_ahmad" target="_blank" rel="noopener" aria-label="See all work on Behance (opens in a new tab)">
+              <span class="bhg-cta"><small>BEHANCE</small><b>See all case studies</b><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"></path></svg></span>
+            </a>
+          </li>
+        </ul>
       </div>
 
     </div>

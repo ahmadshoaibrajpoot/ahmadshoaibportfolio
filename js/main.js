@@ -439,6 +439,9 @@ class Component extends DCLogic {
     ];
 
     const shotData = [
+      { name: 'Pilotdeck', ind: 'AI', desc: 'AI agent fleet management dashboard', kind: 'DASHBOARD', url: 'https://dribbble.com/shots/27952630-Ai-Agent-Management-System', img: 'assets/shot-pilotdeck.jpg', vid: 'assets/shot-pilotdeck.mp4' },
+      { name: 'Playloop', ind: 'Gaming', desc: 'Live-ops portal for a mobile game', kind: 'DASHBOARD', url: 'https://dribbble.com/shots/27952629-iGaming-Web-Portal', img: 'assets/shot-playloop.jpg', vid: 'assets/shot-playloop.mp4' },
+      { name: 'Proofline', ind: 'Business', desc: 'Compliance automation web app', kind: 'DASHBOARD', url: 'https://dribbble.com/shots/27952618-Compliance-Automation-Webapp', img: 'assets/shot-proofline.jpg', vid: 'assets/shot-proofline.mp4' },
       { name: 'Kiln', ind: 'AI', desc: 'AI sales pipeline landing page', kind: 'WEB', url: 'https://dribbble.com/shots/27952616-Ai-Dashboard-Design', img: 'assets/shot-kiln.jpg', vid: 'assets/shot-kiln.mp4' },
       { name: 'Motorcycle Heaven', ind: 'Automotive', desc: 'Motorcycle showroom website', kind: 'WEB', url: 'https://dribbble.com/shots/27822089-Ducati-Website-Concept', img: 'assets/c92685cc3917d78fc22759e65291dc36.jpg', vid: 'assets/70119020276c7ff7344291a6318810a0.mp4' },
       { name: 'LuxDrive', ind: 'Automotive', desc: 'Exotic car booking app', kind: 'MOBILE', url: 'https://dribbble.com/shots/27819986-Exotic-Car-Booking-App', img: 'assets/7a31ec0dca0fd3c10ec3f1380d226fed.jpg', vid: 'assets/4a4822a30c4cfcc388e3e01e6b029e47.mp4' },

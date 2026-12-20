@@ -34,53 +34,60 @@
   <span class="pct">0%</span>
 </div>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Ahmad Shoaib, back to top"><span class="mono">A</span>Ahmad Shoaib</a>
-    <nav class="pill" aria-label="Main">
-      <div class="links">
-        <a href="#work">Work</a>
-        <a href="#live">Live</a>
-        <a href="#kind-words">Kind words</a>
-        <a href="#experience">Experience</a>
-      </div>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><i></i>Menu</button>
-      <a class="cta" href="#contact">Book a call</a>
-    </nav>
-  </div>
+<header class="topbar">
+  <a class="tb-name" href="#top">AHMAD SHOAIB</a>
+  <button class="tb-menu menu-btn" type="button" aria-expanded="false" aria-controls="sheet">MENU <span aria-hidden="true"><i></i><i></i></span></button>
 </header>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
-  <button class="btn ghost close" type="button">Close</button>
-  <a href="#work">Work</a>
-  <a href="#live">Live work</a>
-  <a href="#kind-words">Kind words</a>
-  <a href="#process">Process</a>
-  <a href="#experience">Experience</a>
-  <a href="#contact">Contact</a>
+  <button class="tb-menu close" type="button">CLOSE <span aria-hidden="true"><i></i><i></i></span></button>
+  <nav aria-label="Main">
+    <ol>
+      <li><small>01</small><a href="#about">About</a></li>
+      <li><small>02</small><a href="#work">Work</a></li>
+      <li><small>03</small><a href="#live">Live work</a></li>
+      <li><small>04</small><a href="#process">Process</a></li>
+      <li><small>05</small><a href="#experience">Experience</a></li>
+      <li><small>06</small><a href="#contact">Contact</a></li>
+    </ol>
+    <div class="sheet-foot">
+      <a href="#kind-words">RECOMMENDATIONS</a>
+      <a href="https://www.linkedin.com/in/ahmad-shoaib1/" target="_blank" rel="noopener">LINKEDIN ↗</a>
+      <a href="https://dribbble.com/im_ahmad" target="_blank" rel="noopener">DRIBBBLE ↗</a>
+      <a href="https://www.behance.net/im_ahmad" target="_blank" rel="noopener">BEHANCE ↗</a>
+      <a href="assets/Ahmad-Shoaib-Resume.pdf" download="Ahmad-Shoaib-Resume.pdf">RÉSUMÉ ↓</a>
+    </div>
+  </nav>
 </div>
 
 <main id="main">
 
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap">
-    <p class="eyebrow rv"><span class="dot"></span>Senior UI/UX Designer · Open to new roles</p>
-    <div class="hero-top">
-      <h1 class="rv" style="--d:.05s">Complex products, made <em>clear</em> and easy to use.</h1>
-      <figure class="portrait rv" style="--d:.2s; margin:0"><img src="assets/2afcfcfa0b7aa6c293d7294ce1debeff.jpg" alt="Portrait of Ahmad Shoaib"></figure>
+<!-- HERO (the previous header, in light mode) -->
+<section class="hero2">
+  <canvas class="hero-mesh" aria-hidden="true"></canvas>
+  <div class="hud hi" aria-hidden="true" style="--d:.5s"><span>PORTFOLIO · 2026</span><span>ISLAMABAD · UTC+5</span></div>
+  <div class="nm-wrap">
+    <div class="nm-box">
+      <h1 class="nm" aria-label="Ahmad Shoaib"><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.080s"><span class="ch-r" style="--rd:0.000s">A<span class="ch-b">A</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.125s"><span class="ch-r" style="--rd:0.022s">H<span class="ch-b">H</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.170s"><span class="ch-r" style="--rd:0.044s">M<span class="ch-b">M</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.215s"><span class="ch-r" style="--rd:0.066s">A<span class="ch-b">A</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.260s"><span class="ch-r" style="--rd:0.088s">D<span class="ch-b">D</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.305s"><span class="ch-r" style="--rd:0.110s">&nbsp;<span class="ch-b">&nbsp;</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.350s"><span class="ch-r" style="--rd:0.132s">S<span class="ch-b">S</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.395s"><span class="ch-r" style="--rd:0.154s">H<span class="ch-b">H</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.440s"><span class="ch-r" style="--rd:0.176s">O<span class="ch-b">O</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.485s"><span class="ch-r" style="--rd:0.198s">A<span class="ch-b">A</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.530s"><span class="ch-r" style="--rd:0.220s">I<span class="ch-b">I</span></span></span></span><span class="ch" aria-hidden="true"><span class="ch-i" style="--d:0.575s"><span class="ch-r" style="--rd:0.242s">B<span class="ch-b">B</span></span></span></span></h1>
+      <svg class="draw" aria-hidden="true" viewBox="0 0 1000 345" preserveAspectRatio="none">
+        <path d="M 190 212 C 120 250, 22 300, 15 320" fill="none" stroke="#B9BCB9" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+        <path d="M 15 320 C 10 336, 300 290, 560 228 S 900 158, 1000 155" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"></path>
+      </svg>
     </div>
-    <p class="lede rv" style="--d:.12s">I’m Ahmad Shoaib, a senior UI/UX designer and UX engineer in Islamabad. For six years I’ve designed SaaS platforms, fintech apps and e-commerce products for teams in the UK, the US, Indonesia, Denmark and Pakistan.</p>
-    <div class="actions rv" style="--d:.18s">
-      <a class="btn dark" href="#contact">Book a call <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn ghost" href="#work">See my work</a>
-      <a class="link" href="assets/Ahmad-Shoaib-Resume.pdf" download="Ahmad-Shoaib-Resume.pdf">Download résumé</a>
+  </div>
+  <div class="hero2-foot">
+    <div class="hero2-intro">
+      <p class="hi mono-l" style="--d:.7s"><span class="blink"></span>OPEN TO SENIOR PRODUCT DESIGN ROLES</p>
+      <p class="hi mono-s" style="--d:.8s">SENIOR UI/UX DESIGNER · UX ENGINEER · 6+ YEARS</p>
+      <p class="hi intro" style="--d:.9s">I design SaaS, fintech and mobile products end to end, from research to shipped UI and design systems, and I build in Webflow and Framer so designs ship the way they were drawn.</p>
+      <p class="hi hero-links" style="--d:1s">
+        <a class="hl" href="https://dribbble.com/im_ahmad" target="_blank" rel="noopener" aria-label="Dribbble: UI shots (opens in a new tab)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></svg>Dribbble</a>
+        <a class="hl" href="https://www.behance.net/im_ahmad" target="_blank" rel="noopener" aria-label="Behance: case studies (opens in a new tab)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg>Behance</a>
+        <a class="hl" href="https://www.linkedin.com/in/ahmad-shoaib1/" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V8M4 13h16"/></svg>LinkedIn</a>
+        <a class="hl cv" href="assets/Ahmad-Shoaib-Resume.pdf" download="Ahmad-Shoaib-Resume.pdf" aria-label="Download résumé (PDF)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg>Résumé ↓</a>
+      </p>
     </div>
-    <div class="meta rv" style="--d:.24s">
-      <span>Now <b>Senior UI/UX Designer, Teo International</b></span>
-      <span>Based in <b>Islamabad · UTC+5</b></span>
-      <span>Works <b>remote, across time zones</b></span>
-    </div>
+    <a class="hi see" href="#work" style="--d:1.1s"><span class="blink"></span>SEE THE WORK</a>
   </div>
 </section>
 
@@ -321,5 +328,6 @@
 </footer>
 
 <script src="js/site.js"></script>
+<script src="js/hero-mesh.js"></script>
 </body>
 </html>

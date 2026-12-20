@@ -4,7 +4,7 @@
   // Loader: a thin ring that fills once, then fades (timer-based so it never hangs)
   var loader = document.querySelector(".loader");
   if (loader) {
-    if (reduce || sessionStorage.getItem("seen")) loader.classList.add("done");
+    if (reduce || sessionStorage.getItem("seen")) { loader.classList.add("done"); document.body.classList.add("ready"); }
     else {
       sessionStorage.setItem("seen", "1");
       var pct = loader.querySelector(".pct"), t0 = Date.now(), D = 900;
@@ -12,7 +12,7 @@
       var iv = setInterval(function () {
         var p = Math.min(1, (Date.now() - t0) / D); p = 1 - Math.pow(1 - p, 2);
         pct.textContent = Math.round(p * 100) + "%";
-        if (p >= 1) { clearInterval(iv); setTimeout(function () { loader.classList.add("done"); }, 150); }
+        if (p >= 1) { clearInterval(iv); setTimeout(function () { loader.classList.add("done"); document.body.classList.add("ready"); }, 150); }
       }, 30);
     }
   }

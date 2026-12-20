@@ -126,7 +126,7 @@
     for (let b = 0; b < BK; b++) {
       if (!paths[b]) continue;
       const k = (b + 0.5) / BK;
-      ctx.strokeStyle = 'rgba(196,164,122,' + (0.03 + 0.5 * Math.pow(k, 1.15)).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(232,212,170,' + (0.03 + 0.5 * Math.pow(k, 1.15)).toFixed(3) + ')';
       ctx.stroke(paths[b]);
     }
 
@@ -135,10 +135,10 @@
       const gc = document.createElement('canvas'); gc.width = gc.height = 64;
       const g2 = gc.getContext('2d');
       const gr = g2.createRadialGradient(32, 32, 0, 32, 32, 32);
-      gr.addColorStop(0, 'rgba(196,164,122,1)');
-      gr.addColorStop(0.18, 'rgba(196,164,122,0.75)');
-      gr.addColorStop(0.45, 'rgba(196,164,122,0.16)');
-      gr.addColorStop(1, 'rgba(196,164,122,0)');
+      gr.addColorStop(0, 'rgba(232,212,170,1)');
+      gr.addColorStop(0.18, 'rgba(232,212,170,0.75)');
+      gr.addColorStop(0.45, 'rgba(232,212,170,0.16)');
+      gr.addColorStop(1, 'rgba(232,212,170,0)');
       g2.fillStyle = gr; g2.fillRect(0, 0, 64, 64);
       self._glow = gc;
     }
@@ -150,7 +150,7 @@
       const k = I[n];
       if (k < 0.03) continue;
       ctx.globalAlpha = Math.min(1, 0.12 + k * 0.95);
-      ctx.fillStyle = '#C4A47A';
+      ctx.fillStyle = '#E8D4AA';
       ctx.beginPath(); ctx.arc(X[n], Y[n], 0.7 + k * 1.5, 0, 6.2832); ctx.fill();
       if (k > 0.22) {
         const r = 4 + k * 9;
@@ -162,10 +162,10 @@
 
     // ---- cursor companions: a small dot close behind, a thin ring further behind
     if (presence > 0.02) {
-      ctx.strokeStyle = 'rgba(196,164,122,' + (0.2 * presence).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(232,212,170,' + (0.2 * presence).toFixed(3) + ')';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.arc(self._ring.x, self._ring.y, 16, 0, 6.2832); ctx.stroke();
-      ctx.fillStyle = 'rgba(196,164,122,' + (0.95 * presence).toFixed(3) + ')';
+      ctx.fillStyle = 'rgba(232,212,170,' + (0.95 * presence).toFixed(3) + ')';
       ctx.beginPath(); ctx.arc(self._d.x, self._d.y, 2.6, 0, 6.2832); ctx.fill();
     }
   }

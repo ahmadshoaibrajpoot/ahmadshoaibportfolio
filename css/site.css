@@ -9,7 +9,8 @@
   --ink-2: #4B524E;
   --ink-3: #8A8F8B;
   --line: #E4E3DF;
-  --accent: #2F5BFF;
+  --accent: #8A6540;
+  --espresso: #3B2F25;
   --serif: 'Instrument Serif', 'Times New Roman', serif;
   --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --max: 1200px;
@@ -257,7 +258,7 @@ footer a:hover { color: var(--ink); }
 .hud span + span { left: auto; right: clamp(24px, 5vw, 96px); }
 .nm-wrap { position: relative; z-index: 1; flex: 1; display: flex; align-items: center; justify-content: center; padding: 56px 0 72px; }
 .nm-box { position: relative; display: inline-block; max-width: 100%; }
-.nm { margin: 0; font: 400 clamp(60px, 17.6vw, 316px)/.86 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; letter-spacing: .004em; color: var(--ink); white-space: nowrap; text-align: center; cursor: default; }
+.nm { margin: 0; font: 400 clamp(60px, 17.6vw, 316px)/.86 'Bebas Neue', Impact, 'Arial Narrow', sans-serif; letter-spacing: .004em; color: var(--espresso); white-space: nowrap; text-align: center; cursor: default; }
 .draw { position: absolute; left: -7%; top: 0; width: 114%; height: 150%; overflow: visible; pointer-events: none; }
 .ch { display: inline-block; overflow: hidden; vertical-align: top; padding-top: .05em; margin-top: -.05em; }
 .ch-i { display: block; translate: 0 112%; }
